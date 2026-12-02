@@ -252,7 +252,7 @@
           "item": {
             "@type": "Service",
             "name": "Custom AI Systems & Private Learning Platforms",
-            "description": "Hybrid Cloudflare Workers and D1 applications with an optional local Ollama or other LLM bridge. Tailored multi-role dashboards. Interactive training and knowledge platforms. A secure cloud-to-local inference path, with cloud fallback when the local model is offline. custom quotation.",
+            "description": "Hybrid Cloudflare Workers and D1 applications with an optional local Ollama or other LLM bridge. Tailored multi-role dashboards. Interactive training and knowledge platforms. A secure cloud-to-local inference path that falls back to Cloudflare Workers AI (an env.AI binding, small instruct models such as @cf/meta/llama-3.1-8b-instruct-fast) when the local model is asleep or offline. Full-width desktop layouts with multi-column grids, and a single column on a phone. custom quotation.",
             "provider": {
               "@id": "https://aboladlabs.com/#person",
               "@type": "Person",
@@ -506,7 +506,8 @@
 <li>Hybrid Cloudflare Workers and D1 applications, with an optional local Ollama or other LLM bridge</li>
 <li>Tailored multi-role dashboards and separate workspaces in one platform</li>
 <li>Interactive training and knowledge systems: structured tracks, recall and review</li>
-<li>A secure cloud-to-local inference path, with cloud fallback when the local model is offline</li>
+<li>A secure cloud-to-local inference path. When the local model is asleep or offline, chat falls back to Cloudflare Workers AI through an <code>env.AI</code> binding, using small instruct models such as <code>@cf/<wbr>meta/<wbr>llama-3.1-8b-instruct-fast</code></li>
+<li>Full-width desktop layouts, with multi-column grids on a wide screen and a single column on a phone</li>
 <li>Example: <a href="/projects/abolad-intelligence-os/">Abolad Intelligence OS</a> (<a href="https://abolad-ai-cloud-demo.aboladeanuoluwapo.workers.dev" rel="noopener">isolated demo</a>)</li>
 </ul>
 </article>
