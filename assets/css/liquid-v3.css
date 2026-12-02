@@ -747,3 +747,103 @@ a.primary, .btn.primary {
   }
 }
 
+/* V3 — layout corrections after the optical pass */
+
+body > header.site-header {
+  position: fixed;
+  top: 12px;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: min(1200px, calc(100% - 24px));
+  margin: 0 auto;
+  z-index: 100;
+}
+
+.lg-hero-shell::before {
+  right: 0;
+  width: min(640px, 56%);
+}
+
+.lg-hero-shell .hero {
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 108px 0 20px;
+}
+
+.lg-hero-shell .hero-stage::after {
+  background:
+    linear-gradient(90deg, rgba(8,9,16,.98) 0%, rgba(8,9,16,.96) 68%, rgba(8,9,16,.84) 100%),
+    linear-gradient(180deg, rgba(8,9,16,.45), transparent 28%);
+}
+
+.lg-hero-shell .stage-ctrl {
+  position: static;
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px clamp(20px, 4vw, 40px) 0;
+}
+
+.lg-hero-shell .stage-legend {
+  display: none;
+}
+
+.lg-hero-shell .lg-art img {
+  height: clamp(190px, 22vw, 280px);
+}
+
+.pillar .evidence {
+  display: block;
+}
+
+.pillar .evidence a {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 7px 0;
+  font-size: 14.5px;
+}
+
+.prose .gallery.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.prose figure.shot-phone {
+  max-width: 420px;
+}
+
+.price-card[id] {
+  scroll-margin-top: 120px;
+}
+
+@media (max-width: 900px) {
+  .lg-hero-shell .hero-stage::after {
+    background:
+      linear-gradient(180deg, rgba(8,9,16,.28) 0%, rgba(8,9,16,.08) 34%, rgba(8,9,16,.94) 62%, #080910 100%);
+  }
+}
+
+@media (max-width: 880px) {
+  #site-nav.nav {
+    top: 90px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    border-radius: 18px;
+    border: 1px solid rgba(220,210,255,.22);
+  }
+}
+
+@media (max-width: 640px) {
+  .prose .gallery.pair {
+    grid-template-columns: 1fr;
+  }
+
+  .prose figure.shot-phone {
+    max-width: 100%;
+  }
+}
+
