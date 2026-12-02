@@ -64,6 +64,13 @@ h2 {
   color: transparent;
 }
 
+#hero-title:has(.name-spell) {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #f5f4fc;
+}
+
 p, li {
   line-height: 1.7;
 }
@@ -330,6 +337,131 @@ body > header {
 .lg-hero-shell #hero-title .serif {
   color: #c4b0ff;
   font-style: italic;
+}
+
+.lg-hero-shell .hero-inner {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.lg-hero-shell .hero-inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -14%;
+  right: -6%;
+  top: -10%;
+  bottom: -8%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8,9,16,.08) 0%, rgba(8,9,16,.16) 26%, rgba(8,9,16,.62) 54%, rgba(8,9,16,.74) 100%);
+  filter: blur(14px);
+}
+
+.lg-hero-shell .hero .role,
+.lg-hero-shell .hero .lede,
+.lg-hero-shell .hero .eyebrow,
+.lg-hero-shell .hero-meta {
+  text-shadow: 0 1px 2px rgba(8,9,16,.85), 0 8px 28px rgba(8,9,16,.72);
+}
+
+.lg-hero-shell .hero .eyebrow {
+  color: #eef1f8;
+  text-shadow: 0 1px 1px #080910, 0 0 10px #080910, 0 0 18px rgba(8,9,16,.95);
+}
+
+.lg-hero-shell #hero-title .name-spell:not(.serif) .glyph {
+  background-image: linear-gradient(115deg, #ffffff 0%, #e6e0f8 48%, #b7a4f6 100%);
+  background-size: 5.8em 100%;
+  background-repeat: no-repeat;
+  background-position: calc(var(--i) * -0.58em) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.lg-hero-shell #hero-title .name-spell.serif .glyph {
+  background-image: linear-gradient(185deg, #f7f2ff 0%, #c9b6ff 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html.motion .hero h1 .glyph {
+  animation: hero-spell 760ms cubic-bezier(.2,.85,.22,1) both;
+  animation-delay: calc(120ms + var(--i) * 56ms);
+}
+
+html.motion .hero h1 .ch::after {
+  content: "";
+  position: absolute;
+  top: 0.1em;
+  right: -0.03em;
+  width: 2px;
+  height: 0.74em;
+  border-radius: 2px;
+  background: linear-gradient(#ffffff, #c8f6ff);
+  box-shadow:
+    0 0 10px rgba(198,244,255,.95),
+    0 0 22px rgba(156,140,255,.55);
+  opacity: 0;
+  pointer-events: none;
+  animation: hero-caret 96ms linear both;
+  animation-delay: calc(120ms + var(--i) * 56ms);
+}
+
+html.motion .hero h1 .name-spell.serif .ch:last-child::after {
+  animation-name: hero-caret-rest;
+  animation-duration: 820ms;
+  animation-timing-function: ease;
+}
+
+@keyframes hero-spell {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, .2em, 0) scale(.97);
+    text-shadow: 0 0 0 transparent;
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(0, -.02em, 0) scale(1.008);
+    text-shadow: 0 0 16px rgba(190,232,255,.7);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes hero-caret {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes hero-caret-rest {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  46% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .glyph {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    text-shadow: none !important;
+  }
+
+  .hero h1 .ch::after {
+    content: none !important;
+    animation: none !important;
+  }
 }
 
 .lg-hero-shell .lg-showcase {
@@ -717,7 +849,11 @@ a.primary, .btn.primary {
 }
 
 .lg-hero-shell #hero-title {
-  text-wrap: balance;
+  text-wrap: wrap;
+}
+
+.lg-hero-shell #hero-title .name-spell {
+  display: block;
 }
 
 .lg-hero-shell .lg-slide h3 {
@@ -775,8 +911,8 @@ body > header.site-header {
 
 .lg-hero-shell .hero-stage::after {
   background:
-    linear-gradient(90deg, rgba(8,9,16,.98) 0%, rgba(8,9,16,.96) 68%, rgba(8,9,16,.84) 100%),
-    linear-gradient(180deg, rgba(8,9,16,.45), transparent 28%);
+    linear-gradient(100deg, rgba(8,9,16,.26) 0%, rgba(8,9,16,.1) 46%, rgba(8,9,16,.03) 100%),
+    linear-gradient(180deg, rgba(8,9,16,.08) 0%, transparent 30%, rgba(8,9,16,.28) 72%, rgba(8,9,16,.48) 100%);
 }
 
 .lg-hero-shell .stage-ctrl {
@@ -784,6 +920,8 @@ body > header.site-header {
   align-self: flex-start;
   margin: 0;
   padding: 8px clamp(20px, 4vw, 40px) 0;
+  min-height: 48px;
+  box-sizing: border-box;
 }
 
 .lg-hero-shell .stage-legend {
@@ -822,7 +960,7 @@ body > header.site-header {
 @media (max-width: 900px) {
   .lg-hero-shell .hero-stage::after {
     background:
-      linear-gradient(180deg, rgba(8,9,16,.28) 0%, rgba(8,9,16,.08) 34%, rgba(8,9,16,.94) 62%, #080910 100%);
+      linear-gradient(180deg, rgba(8,9,16,.06) 0%, rgba(8,9,16,.02) 32%, rgba(8,9,16,.58) 64%, #080910 100%);
   }
 }
 

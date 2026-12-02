@@ -83,16 +83,20 @@ a:hover{color:#fff}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 64px;isolation:isolate;overflow:hidden}
 .hero-stage{position:absolute;inset:0;z-index:-1}
-.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s var(--ease)}
+.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s var(--ease)}
 .hero-stage canvas.ready{opacity:1}
 .hero-stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:none}
 .hero.gl-fallback .poster{display:block}
 .hero-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(90deg,var(--bg) 0%,rgba(7,9,15,.92) 34%,rgba(7,9,15,.4) 58%,rgba(7,9,15,0) 78%),
-  linear-gradient(0deg,var(--bg) 0%,rgba(7,9,15,0) 26%)}
+  linear-gradient(90deg,rgba(7,9,15,.72) 0%,rgba(7,9,15,.4) 32%,rgba(7,9,15,.12) 58%,rgba(7,9,15,0) 76%),
+  linear-gradient(0deg,rgba(7,9,15,.88) 0%,rgba(7,9,15,0) 30%)}
 .hero-inner{position:relative;max-width:720px}
 .hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:600;margin:0 0 22px}
 .hero h1 .serif{font-size:1.04em;color:#fff}
+.hero h1 .name-spell{display:inline-block;white-space:nowrap}
+.hero h1 .ch{display:inline-block;position:relative}
+.hero h1 .glyph{display:inline-block;color:#f7f8ff}
+.hero h1 .name-spell.serif .glyph{color:#fff}
 .hero .role{font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--text);margin:0 0 18px;max-width:34ch;font-weight:500;letter-spacing:-.01em}
 .hero .lede{color:var(--text-2);font-size:clamp(16px,1.4vw,18px);max-width:58ch;margin:0 0 30px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
@@ -110,7 +114,7 @@ a:hover{color:#fff}
 @media (max-width:880px){
   .hero{align-items:flex-end;padding:96px 0 40px;min-height:auto}
   .hero-stage{bottom:auto;height:62vh;min-height:420px}
-  .hero-stage::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(7,9,15,.6) 40%,rgba(7,9,15,0) 75%),linear-gradient(180deg,rgba(7,9,15,.6) 0%,rgba(7,9,15,0) 25%)}
+  .hero-stage::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(7,9,15,.55) 48%,rgba(7,9,15,.08) 72%),linear-gradient(180deg,rgba(7,9,15,.2) 0%,rgba(7,9,15,0) 28%)}
   .hero-inner{padding-top:36vh}
   .stage-ctrl{top:76px;bottom:auto}
   .stage-legend{display:none}
