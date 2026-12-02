@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abolad Intelligence OS — Cloudflare Workers, D1 and local Ollama | Emmanuel Abolade</title>
-<meta name="description" content="Abolad Intelligence OS v1.0 by Emmanuel Abolade: a hybrid Cloudflare Workers and D1 learning platform with an optional local Ollama bridge, dual adult and kids workspaces, and a closed public shell.">
+<meta name="description" content="Abolad Intelligence OS v1.0 by Emmanuel Abolade: Cloudflare Workers and D1, optional local Ollama, and Cloudflare Workers AI when the home PC is offline. Adult and kids workspaces, and a closed public shell.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Emmanuel Abolade">
 <link rel="canonical" href="https://aboladlabs.com/projects/abolad-intelligence-os/">
@@ -13,20 +13,20 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Abolad Intelligence OS — Cloudflare Workers, D1 and local Ollama | Emmanuel Abolade">
-<meta property="og:description" content="A hybrid cloud and local learning operating system: adult mastery tracks and a tactile kids world, with private local inference and a public shell that stays closed until login.">
+<meta property="og:description" content="ABOLAD OS: adult mastery tracks and a tactile kids world. Local Ollama when the home tunnel is up, Cloudflare Workers AI when it is asleep or offline, and a full-width desktop layout.">
 <meta property="og:url" content="https://aboladlabs.com/projects/abolad-intelligence-os/">
 <meta property="og:site_name" content="Emmanuel Abolade">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://aboladlabs.com/assets/screenshots/abolad-intelligence-os-desktop.webp">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1761">
-<meta property="og:image:alt" content="Abolad Intelligence OS isolated demo: an adult command studio beside a colourful kids adventure panel">
+<meta property="og:image:height" content="1687">
+<meta property="og:image:alt" content="Abolad Intelligence OS isolated demo: ABOLAD OS on a full-width desktop, with an adult command studio beside a colourful kids adventure panel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Abolad Intelligence OS — Cloudflare Workers, D1 and local Ollama | Emmanuel Abolade">
-<meta name="twitter:description" content="A hybrid cloud and local learning operating system: adult mastery tracks and a tactile kids world, with private local inference and a public shell that stays closed until login.">
+<meta name="twitter:description" content="ABOLAD OS: adult mastery tracks and a tactile kids world. Local Ollama when the home tunnel is up, Cloudflare Workers AI when it is asleep or offline, and a full-width desktop layout.">
 <meta name="twitter:image" content="https://aboladlabs.com/assets/screenshots/abolad-intelligence-os-desktop.webp">
-<meta name="twitter:image:alt" content="Abolad Intelligence OS isolated demo: an adult command studio beside a colourful kids adventure panel">
+<meta name="twitter:image:alt" content="Abolad Intelligence OS isolated demo: ABOLAD OS on a full-width desktop, with an adult command studio beside a colourful kids adventure panel">
 <script>(function(d){d.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion')})(document.documentElement)</script>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       "@type": "Article",
       "@id": "https://aboladlabs.com/projects/abolad-intelligence-os/#article",
       "headline": "Abolad Intelligence OS (Cloudflare Workers, D1, local Ollama)",
-      "description": "A hybrid cloud and local learning operating system by Emmanuel Abolade: adult mastery tracks and a tactile kids world on Cloudflare Workers and D1, with an optional local Ollama bridge and a public shell that returns 401 before login.",
+      "description": "ABOLAD OS by Emmanuel Abolade: adult mastery tracks and a tactile kids world on Cloudflare Workers and D1. Optional local Ollama, with Cloudflare Workers AI when the home PC is asleep or offline, a full-width desktop layout, and a public shell that returns 401 before login.",
       "url": "https://aboladlabs.com/projects/abolad-intelligence-os/",
       "mainEntityOfPage": "https://aboladlabs.com/projects/abolad-intelligence-os/",
       "inLanguage": "en-GB",
@@ -54,7 +54,7 @@
         "@id": "https://aboladlabs.com/#person"
       },
       "datePublished": "2026-12-02T12:00:00+00:00",
-      "dateModified": "2026-12-02T12:00:00+00:00",
+      "dateModified": "2026-12-02T14:00:00+00:00",
       "isPartOf": {
         "@id": "https://aboladlabs.com/#website"
       },
@@ -118,27 +118,27 @@
 <li aria-current="page">Abolad Intelligence OS</li>
 </ol></nav>
 <p class="kicker">Applied AI · Cloudflare Workers · D1 · Ollama · v1.0</p>
-<h1>One OS. Every age.</h1>
-<p class="lede">Abolad Intelligence OS is a hybrid cloud and local learning platform. The same system holds an adult mastery workspace and a tactile kids world. Cloudflare Workers and D1 run the cloud app. An optional local Ollama model answers in private, and the cloud takes over when that bridge is offline.</p>
+<h1>ABOLAD OS. Every age.</h1>
+<p class="lede">Abolad Intelligence OS is a hybrid cloud and local learning platform. The same system holds an adult mastery workspace and a tactile kids world. Cloudflare Workers and D1 run the cloud app. An optional Ollama model on the home PC answers in private. When that machine is asleep or the tunnel is offline, chat falls back automatically to Cloudflare Workers AI. On a desktop the shell is full width. On a phone it is a single column.</p>
 <div class="actions"><a class="btn btn-primary" href="https://abolad-ai-cloud-demo.aboladeanuoluwapo.workers.dev" rel="noopener">Isolated live demo <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn" href="/services/#ai-systems">Commission a system like this</a></div>
-<div class="facts"><div class="fact"><span class="k">Cloud</span><span class="v">Cloudflare Workers · D1 · backup and sync</span></div><div class="fact"><span class="k">Local inference</span><span class="v">Optional Ollama qwen3:8b over Cloudflare Tunnel, with cloud fallback</span></div><div class="fact"><span class="k">Workspaces</span><span class="v">Adult mastery tracks and a tactile kids world</span></div><div class="fact"><span class="k">Public shell</span><span class="v">Authenticated routes return 401 before login. The linked demo stores nothing in the live database.</span></div></div>
+<div class="facts"><div class="fact"><span class="k">Cloud</span><span class="v">Cloudflare Workers · D1 · backup and sync</span></div><div class="fact"><span class="k">Local inference</span><span class="v">Optional Ollama <code>qwen3:8b</code> over Cloudflare Tunnel. If the home PC is asleep or offline, chat uses Cloudflare Workers AI through <code>env.AI</code>, starting with <code>@cf/<wbr>meta/<wbr>llama-3.1-8b-instruct-fast</code>.</span></div><div class="fact"><span class="k">Layout</span><span class="v">Full width on a desktop, with multi-column grids from 1024px. A single column on a phone.</span></div><div class="fact"><span class="k">Workspaces</span><span class="v">Adult mastery tracks and a tactile kids world</span></div><div class="fact"><span class="k">Public shell</span><span class="v">Authenticated routes return 401 before login. The linked demo stores nothing in the live database and does not call Workers AI.</span></div></div>
 </div>
 </section>
 <div class="wrap case-layout">
 <aside class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem">Problem</a></li><li><a href="#two-worlds">Two worlds, one platform</a></li><li><a href="#adult">Adult mastery</a></li><li><a href="#kids">Kids world</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#security">Security</a></li><li><a href="#demo">What the demo shows</a></li><li><a href="#what-this-project-demonstrates">What this project demonstrates</a></li><li><a href="#work-together">Work together</a></li></ol></aside>
 <article class="prose">
-<figure><img alt="Desktop view of the isolated Abolad Intelligence OS demo: an adult command studio with a streak heatmap beside a colourful kids adventure panel, plus learner workspaces and a flip card. Stand-in labels only." decoding="async" height="1761" loading="lazy" src="/assets/screenshots/abolad-intelligence-os-desktop.webp" width="1600"><figcaption>Desktop view of the isolated demo, captured 2 December 2026. Stand-in labels only. The page states that it stores nothing in the live database.</figcaption></figure>
+<figure><img alt="Desktop view of the isolated Abolad Intelligence OS demo: ABOLAD OS on a full-width layout, with an adult command studio beside a colourful kids adventure panel, three learner workspaces and a flip card. Stand-in labels only." decoding="async" height="1687" loading="lazy" src="/assets/screenshots/abolad-intelligence-os-desktop.webp" width="1600"><figcaption>Desktop view of the isolated demo, captured 2 December 2026. The page is full width: the studio and the kids world sit side by side, and the learner cards form a row. Stand-in labels only. The page states that it stores nothing in the live database.</figcaption></figure>
 <div class="gallery pair">
-<figure class="shot-phone"><img alt="Phone view of the isolated demo command studio: streak heatmap, recall counts and a ten-minute session button" decoding="async" height="1688" loading="lazy" src="/assets/screenshots/abolad-intelligence-os-mobile-studio.webp" width="780"><figcaption>Adult studio on a phone</figcaption></figure>
+<figure class="shot-phone"><img alt="Phone view of the isolated demo: ABOLAD OS above the command studio, with a streak heatmap, recall counts and a ten-minute session button. Stand-in labels only." decoding="async" height="1688" loading="lazy" src="/assets/screenshots/abolad-intelligence-os-mobile-studio.webp" width="780"><figcaption>Adult studio on a phone</figcaption></figure>
 <figure class="shot-phone"><img alt="Phone view of the isolated demo adventure world: a picture story, read-aloud control and large tactile answer buttons" decoding="async" height="1688" loading="lazy" src="/assets/screenshots/abolad-intelligence-os-mobile-kids.webp" width="780"><figcaption>Kids world on a phone</figcaption></figure>
 </div>
 
 <h2 id="problem">Problem</h2>
 <p>A learning product usually picks one audience. Adult courses look like dashboards. Children’s apps look like games. They rarely share an account model, a review schedule or an inference path. Running the model only in the cloud also means every practice question leaves the building, and running it only on a laptop means the product disappears when that machine is off.</p>
-<p>I wanted one operating system that could teach an adult a professional track and a child a short tactile lesson, keep the private path on a local model when it is available, and still open in a browser when it is not.</p>
+<p>I wanted one operating system that could teach an adult a professional track and a child a short tactile lesson, keep the private path on a local model when it is available, and still answer from Cloudflare Workers AI when that machine is off.</p>
 
 <h2 id="two-worlds">Two worlds, one platform</h2>
-<p>The product line is “One OS. Every age.” v1.0 is two tailored workspaces on the same platform, not two separate apps.</p>
+<p>The product line is “ABOLAD OS. Every age.” v1.0 is two tailored workspaces on the same platform, not two separate apps.</p>
 <ul>
 <li><strong>Adult Mastery &amp; Career OS.</strong> Structured practice for professional skills, with recall, streaks and an optional interview drill.</li>
 <li><strong>Playful Tactile Kids World.</strong> The same learning loop, presented as stories, quests, audio and large buttons.</li>
@@ -168,20 +168,27 @@
 <h2 id="architecture">Architecture</h2>
 <pre>Browser
   ↓
-Cloudflare Worker — public shell
+Cloudflare Worker — public shell, full width
   │  app JavaScript, CSS and catalog routes
   │  return 401 until there is a session
+  │  desktop: multi-column grids from 1024px
+  │  phone: one column
   ↓
 D1 — accounts, tracks, reviews, streaks
   │  plus a backup and sync pipeline
   │
-  ├─ cloud inference, when that is the selected path
-  └─ optional local bridge
-        Cloudflare Tunnel → Ollama (qwen3:8b)
-        tunnel down or model offline → cloud fallback
+  ├─ home path, when the tunnel answers
+  │     Cloudflare Tunnel → Ollama (qwen3:8b)
+  └─ automatic backup when the home PC is asleep
+        or the tunnel is offline
+        Cloudflare Workers AI (env.AI)
+        @cf/meta/llama-3.1-8b-instruct-fast
+        then @cf/meta/llama-3.1-8b-instruct
+        then @cf/google/gemma-4-26b-a4b-it
 </pre>
-<p>The cloud app is the Workers and D1 deployment. The local path is optional: Ollama serves <code>qwen3:8b</code> on a machine the operator controls, and Cloudflare Tunnel carries that traffic without opening the machine to the public internet. If the tunnel or the model is unavailable, the request falls back to the cloud path instead of failing the session.</p>
-<p>A second Worker publishes the portfolio demo. It is isolated from the application database. Its own page says it is synthetic and that it stores nothing in the live database.</p>
+<p>The cloud app is the Workers and D1 deployment. The preferred tutor is optional and local: Ollama serves <code>qwen3:8b</code> on a machine the operator controls, and Cloudflare Tunnel carries that traffic without opening the machine to the public internet. If that home PC is asleep, or the tunnel is unset, unreachable, returns an error or times out, the same chat falls back to Cloudflare Workers AI through the optional <code>env.AI</code> binding. The backup tries small instruct models in order: <code>@cf/meta/llama-3.1-8b-instruct-fast</code>, then <code>@cf/meta/llama-3.1-8b-instruct</code>, then <code>@cf/google/gemma-4-26b-a4b-it</code>. Each reply names the backend and the model that answered. If both paths fail, chat stays quiet, and the lessons, stories and practice still open.</p>
+<p>The signed-in shell fills the viewport. On a desktop the workspace beside the sidebar is a full-width grid. Card tracks use a wider minimum from 1024px, and a wider one again from 1280px, so lessons and practice grow across the screen. Below 860px the sidebar hides and those grids become a single column. The kids workspace does the same: the mission map is two columns from 1024px and three from 1280px, and one column on a phone.</p>
+<p>A second Worker publishes the portfolio demo. It is isolated from the application database and has no Workers AI binding, so the public page does not call a model. Its own page says it is synthetic and that it stores nothing in the live database. That page is also full width: the studio and the kids world sit side by side from 1024px, the learner cards form a row, and a phone stacks them in one column.</p>
 
 <h2 id="security">Security</h2>
 <ul>
@@ -193,13 +200,14 @@ D1 — accounts, tracks, reviews, streaks
 <p>On 2 December 2026 the isolated demo responded 401, before any session, on <code>/login</code>, <code>/app</code>, <code>/adult</code> and <code>/kids</code>. The document at <code>/</code> is the synthetic preview.</p>
 
 <h2 id="demo">What the demo shows</h2>
-<p>The screenshots on this page are from <a href="https://abolad-ai-cloud-demo.aboladeanuoluwapo.workers.dev" rel="noopener">the isolated demo Worker</a> only. They show the dual-world interface: the adult command studio, the kids adventure panel, learner workspaces and a flip card. Names on that page are stand-ins. I have not captured the signed-in product or any live database.</p>
+<p>The screenshots on this page are from <a href="https://abolad-ai-cloud-demo.aboladeanuoluwapo.workers.dev" rel="noopener">the isolated demo Worker</a> only. They show ABOLAD OS on the full-width desktop, the adult command studio, the kids adventure panel, learner workspaces and a flip card, and the same page on a phone. Names on that page are stand-ins: Parent 1, Parent 2, Learner A, Learner B and Learner C. I have not captured the signed-in product or any live database, and the demo Worker does not call Workers AI.</p>
 
 <h2 id="what-this-project-demonstrates">What this project demonstrates</h2>
 <ul>
 <li><strong>A product with two audiences in one system,</strong> instead of a dashboard and a separate children’s app.</li>
 <li><strong>Edge application design:</strong> Cloudflare Workers for the request shell and D1 for relational learning state.</li>
-<li><strong>Private inference with a graceful fallback:</strong> local Ollama when the tunnel is up, cloud when it is not.</li>
+<li><strong>Private inference with an automatic backup:</strong> Ollama <code>qwen3:8b</code> on the home PC when the tunnel answers, and Cloudflare Workers AI through <code>env.AI</code> (small instruct models, starting with <code>@cf/meta/llama-3.1-8b-instruct-fast</code>) when that machine is asleep or offline.</li>
+<li><strong>A full-width desktop layout:</strong> multi-column grids on a wide screen, and a single column on a phone.</li>
 <li><strong>A public shell that stays closed,</strong> with a separate demo that can be shared without exposing the application or its data.</li>
 </ul>
 
