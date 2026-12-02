@@ -118,10 +118,10 @@ in vec3 vN; in vec3 vW; in vec3 vL; in float vH; in float vR;
 uniform vec3 uEye;
 out vec4 o;
 vec3 ramp(float t){
-  vec3 c0 = vec3(0.09,0.11,0.17);
-  vec3 c1 = vec3(0.22,0.33,0.62);
-  vec3 c2 = vec3(0.30,0.70,0.66);
-  vec3 c3 = vec3(0.96,0.72,0.42);
+  vec3 c0 = vec3(0.16,0.20,0.38);
+  vec3 c1 = vec3(0.34,0.40,0.86);
+  vec3 c2 = vec3(0.42,0.88,0.98);
+  vec3 c3 = vec3(0.94,0.97,1.0);
   t = clamp(t,0.0,1.0);
   if(t<0.35) return mix(c0,c1,t/0.35);
   if(t<0.7) return mix(c1,c2,(t-0.35)/0.35);
@@ -138,7 +138,7 @@ void main(){
   float rim = pow(1.0 - max(dot(n,v),0.0), 3.0);
   // height-graded side faces: darker at the foot, brighter near the top
   float grad = mix(0.35, 1.0, smoothstep(0.0, vH, vL.y));
-  vec3 col = base * (0.18 + 0.55*diff + 0.25*hemi) * grad;
+  vec3 col = base * (0.42 + 0.5*diff + 0.3*hemi) * grad;
   // crisp edge lines (technical wireframe accent)
   vec2 e2 = 0.5 - abs(vL.xz);
   float sideEdge = min(e2.x, e2.y);
@@ -147,12 +147,12 @@ void main(){
   float edgeD = isTop > 0.5 ? sideEdge : min(sideEdge, topEdge*1.6);
   float fw = fwidth(edgeD)*1.2 + 1e-4;
   float edge = 1.0 - smoothstep(0.0, fw*1.5, edgeD);
-  col += edge * mix(vec3(0.30,0.42,0.75), vec3(1.0,0.82,0.55), smoothstep(0.5,0.95,t)) * (0.22 + 0.5*isTop);
-  col += isTop * base * 0.35;
-  col += rim * vec3(0.30,0.45,0.85) * 0.35;
+  col += edge * mix(vec3(0.55,0.72,1.0), vec3(0.9,0.97,1.0), smoothstep(0.45,0.95,t)) * (0.55 + 0.8*isTop);
+  col += isTop * base * 0.55;
+  col += rim * vec3(0.62,0.82,1.0) * 0.7;
   // fade to transparent toward the edges of the island and with distance
   float dist = length(uEye - vW);
-  float fade = smoothstep(1.02, 0.55, vR) * (1.0 - smoothstep(28.0, 42.0, dist));
+  float fade = smoothstep(1.02, 0.55, vR) * (1.0 - smoothstep(36.0, 54.0, dist));
   o = vec4(col*fade, fade);
 }`;
 
@@ -178,9 +178,10 @@ void main(){
   float p = fract(uTime*uSpeed + vMeta.y);
   float d = abs(vMeta.x - p); d = min(d, 1.0-d);
   float g = exp(-d*d*uPulse);
-  float fog = 1.0 - smoothstep(26.0, 40.0, vDepth);
-  float a = (uBase + g*0.95)*fog;
-  o = vec4(vColor*a, a*0.9);
+  float fog = 1.0 - smoothstep(36.0, 58.0, vDepth);
+  float a = clamp((uBase + g*1.2)*fog, 0.0, 1.0);
+  vec3 col = mix(vColor, vec3(1.0), g*0.62);
+  o = vec4(col*a, a);
 }`;
 
 const POINT_VS = `#version 300 es
@@ -194,9 +195,9 @@ out vec3 vColor; out float vA;
 void main(){
   vec4 wp = uModel*vec4(aPos,1.0);
   gl_Position = uViewProj*wp;
-  float tw = 0.75 + 0.25*sin(uTime*1.6 + aMeta.y*6.2831);
-  gl_PointSize = aMeta.x*uScale*tw*7.0/gl_Position.w;
-  vColor = aColor; vA = tw*(1.0 - smoothstep(26.0, 40.0, gl_Position.w));
+  float tw = 0.9 + 0.1*sin(uTime*1.6 + aMeta.y*6.2831);
+  gl_PointSize = aMeta.x*uScale*tw*10.5/gl_Position.w;
+  vColor = aColor; vA = tw*(1.0 - smoothstep(38.0, 58.0, gl_Position.w));
 }`;
 const POINT_FS = `#version 300 es
 precision highp float;
@@ -206,10 +207,12 @@ void main(){
   vec2 q = gl_PointCoord*2.0-1.0;
   float r2 = dot(q,q);
   if(r2>1.0) discard;
-  float core = smoothstep(0.22, 0.0, r2);
-  float halo = exp(-r2*4.5)*0.55;
-  float a = (core + halo)*vA;
-  o = vec4(mix(vColor, vec3(1.0), core*0.6)*a, a);
+  float core = smoothstep(0.2, 0.0, r2);
+  float mid = exp(-r2*3.1);
+  float halo = exp(-r2*1.55)*0.85;
+  float a = clamp((core + mid*0.9 + halo)*vA, 0.0, 1.0);
+  vec3 col = mix(vColor, vec3(1.0), core*0.82 + mid*0.28);
+  o = vec4(col*a, a);
 }`;
 
 function compileStart(gl, vs, fs) {
@@ -301,7 +304,7 @@ export function start(canvas, opts = {}) {
   /* network */
   const NET_Y = 5.6, NET_R = small ? 2.8 : 3.2;
   const nodes = fibonacciSphere(small ? 30 : 46, NET_R);
-  const palette = [[0.96, 0.72, 0.42], [0.54, 0.71, 1.0], [0.45, 0.85, 0.75]];
+  const palette = [[0.62, 0.96, 1.0], [0.68, 0.6, 1.0], [0.96, 0.98, 1.0]];
   const edges = new Set();
   nodes.forEach((a, i) => {
     const near = nodes.map((b, j) => [j, (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2]).filter(x => x[0] !== i).sort((x, y) => x[1] - y[1]).slice(0, 3);
@@ -382,13 +385,15 @@ export function start(canvas, opts = {}) {
   function camera() {
     const aspect = W / H;
     const wide = aspect > 1.15;
+    /* Shell layout paints the scene in a column or a short band, not a full-bleed stage. */
+    const framed = canvas.clientWidth < window.innerWidth * 0.8 || canvas.clientHeight < window.innerHeight * 0.9;
     const az = 0.78 + (still ? 0 : state.t * 0.045) + state.mx * 0.22;
-    const el = 0.6 + state.my * 0.05 - state.scroll * 0.1;
-    const R = (wide ? 25 : 23) - state.scroll * 2;
-    const target = [0, 2.9, 0];
+    const el = (framed ? 0.46 : 0.6) + state.my * 0.05 - state.scroll * 0.1;
+    const R = (framed ? 16.8 : wide ? 25 : 23) - state.scroll * 2;
+    const target = [0, framed ? 5.05 : 2.9, 0];
     eye = [target[0] + R * Math.cos(el) * Math.cos(az), target[1] + R * Math.sin(el), target[2] + R * Math.cos(el) * Math.sin(az)];
-    const shift = opts.shift != null ? opts.shift : (wide ? (aspect > 1.9 ? -0.68 : -0.62) : 0);
-    const proj = perspective(wide ? 0.62 : 0.78, aspect, 0.5, 60, shift);
+    const shift = opts.shift != null ? opts.shift : (framed ? 0 : wide ? (aspect > 1.9 ? -0.68 : -0.62) : 0);
+    const proj = perspective(framed ? 0.7 : wide ? 0.62 : 0.78, aspect, 0.5, 60, shift);
     viewProj = mul(proj, lookAt(eye, target, [0, 1, 0]));
   }
 
@@ -466,20 +471,20 @@ export function start(canvas, opts = {}) {
     gl.uniform1f(lines.u.uTime, t);
     // edges
     gl.uniformMatrix4fv(lines.u.uModel, false, model);
-    gl.uniform1f(lines.u.uBase, 0.16); gl.uniform1f(lines.u.uSpeed, 0.22); gl.uniform1f(lines.u.uPulse, 60.0);
+    gl.uniform1f(lines.u.uBase, 0.58); gl.uniform1f(lines.u.uSpeed, 0.22); gl.uniform1f(lines.u.uPulse, 60.0);
     gl.bindVertexArray(edgeV.vao); gl.drawArrays(gl.LINES, 0, edgeV.count);
     // rings
-    gl.uniform1f(lines.u.uBase, 0.12); gl.uniform1f(lines.u.uSpeed, 0.05); gl.uniform1f(lines.u.uPulse, 260.0);
+    gl.uniform1f(lines.u.uBase, 0.46); gl.uniform1f(lines.u.uSpeed, 0.05); gl.uniform1f(lines.u.uPulse, 260.0);
     gl.bindVertexArray(ringV.vao); gl.drawArrays(gl.LINES, 0, ringV.count);
     // feeds
     gl.uniformMatrix4fv(lines.u.uModel, false, ident);
-    gl.uniform1f(lines.u.uBase, 0.22); gl.uniform1f(lines.u.uSpeed, 0.35); gl.uniform1f(lines.u.uPulse, 40.0);
+    gl.uniform1f(lines.u.uBase, 0.64); gl.uniform1f(lines.u.uSpeed, 0.35); gl.uniform1f(lines.u.uPulse, 40.0);
     gl.bindVertexArray(feedV.vao); gl.drawArrays(gl.LINES, 0, feedV.count);
 
     // nodes + feed sources
     gl.useProgram(points.p);
     gl.uniformMatrix4fv(points.u.uViewProj, false, viewProj);
-    gl.uniform1f(points.u.uTime, t); gl.uniform1f(points.u.uScale, dpr * (W / dpr < 700 ? 0.85 : 1.0));
+    gl.uniform1f(points.u.uTime, t); gl.uniform1f(points.u.uScale, dpr * (W / dpr < 480 ? 0.92 : 1.18));
     gl.uniformMatrix4fv(points.u.uModel, false, model);
     gl.bindVertexArray(nodeV.vao); gl.drawArrays(gl.POINTS, 0, nodeV.count);
     gl.uniformMatrix4fv(points.u.uModel, false, ident);
